@@ -1,0 +1,1096 @@
+import { useState, useEffect, useRef } from 'react';
+
+// ============================================================
+// SVG ILLUSTRATIONS for cards without images
+// ============================================================
+
+const SVG_UROZHAY = `<svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="sky" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#87CEEB"/><stop offset="100%" stop-color="#4a90c4"/></radialGradient></defs>
+  <rect width="180" height="220" fill="url(#sky)"/>
+  <ellipse cx="90" cy="55" rx="30" ry="30" fill="#FFD700" opacity="0.95"/>
+  <ellipse cx="90" cy="55" rx="22" ry="22" fill="#FFA500" opacity="0.6"/>
+  <rect x="0" y="130" width="180" height="90" fill="#4a7c2f"/>
+  <rect x="0" y="100" width="180" height="40" fill="#c8a84b"/>
+  <g fill="#d4a017">
+    <rect x="10" y="85" width="8" height="45" rx="2"/>
+    <rect x="25" y="80" width="8" height="50" rx="2"/>
+    <rect x="40" y="83" width="8" height="47" rx="2"/>
+    <rect x="55" y="78" width="8" height="52" rx="2"/>
+    <rect x="70" y="82" width="8" height="48" rx="2"/>
+    <rect x="85" y="79" width="8" height="51" rx="2"/>
+    <rect x="100" y="84" width="8" height="46" rx="2"/>
+    <rect x="115" y="80" width="8" height="50" rx="2"/>
+    <rect x="130" y="83" width="8" height="47" rx="2"/>
+    <rect x="145" y="78" width="8" height="52" rx="2"/>
+    <rect x="160" y="81" width="8" height="49" rx="2"/>
+  </g>
+  <g fill="#8B4513">
+    <ellipse cx="50" cy="155" rx="12" ry="18" fill="#c8a84b"/>
+    <ellipse cx="120" cy="160" rx="12" ry="18" fill="#c8a84b"/>
+  </g>
+  <g fill="#5a3010">
+    <rect x="40" y="148" width="4" height="25" rx="1"/>
+    <rect x="110" y="153" width="4" height="25" rx="1"/>
+  </g>
+</svg>`;
+
+const SVG_NABEG = `<svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="nbg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1a0a00"/><stop offset="100%" stop-color="#3d1500"/></linearGradient></defs>
+  <rect width="180" height="220" fill="url(#nbg)"/>
+  <ellipse cx="140" cy="30" rx="18" ry="18" fill="#FF6600" opacity="0.8"/>
+  <g opacity="0.7" fill="#FF4400">
+    <polygon points="20,180 35,120 45,180"/>
+    <polygon points="50,175 60,110 75,175"/>
+    <polygon points="130,185 145,125 155,185"/>
+  </g>
+  <g fill="#8B4513">
+    <ellipse cx="60" cy="150" rx="28" ry="16" fill="#6b3a1f"/>
+    <circle cx="60" cy="134" rx="14" fill="#8B4513"/>
+    <ellipse cx="60" cy="130" rx="10" ry="8" fill="#A0522D"/>
+  </g>
+  <g fill="#c0c0c0">
+    <line x1="80" y1="128" x2="110" y2="110" stroke="#c0c0c0" stroke-width="2"/>
+    <polygon points="110,104 118,112 106,116"/>
+  </g>
+  <g fill="#8B4513">
+    <ellipse cx="130" cy="145" rx="28" ry="16" fill="#6b3a1f"/>
+    <circle cx="130" cy="129" rx="14" fill="#8B4513"/>
+    <ellipse cx="130" cy="125" rx="10" ry="8" fill="#A0522D"/>
+  </g>
+  <g fill="#c0c0c0">
+    <line x1="150" y1="122" x2="170" y2="108" stroke="#c0c0c0" stroke-width="2"/>
+    <polygon points="170,102 176,112 164,112"/>
+  </g>
+  <rect x="15" y="160" width="60" height="20" rx="3" fill="#704214" transform="rotate(-15 45 170)"/>
+  <circle cx="22" cy="172" r="8" fill="#555" stroke="#888" stroke-width="1"/>
+  <circle cx="68" cy="158" r="8" fill="#555" stroke="#888" stroke-width="1"/>
+</svg>`;
+
+const SVG_VOSSTANIE = `<svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="vbg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#0d1f0d"/><stop offset="100%" stop-color="#1a0505"/></linearGradient></defs>
+  <rect width="180" height="220" fill="url(#vbg)"/>
+  <g opacity="0.4" fill="#1a4a1a">
+    <ellipse cx="20" cy="90" rx="25" ry="60"/>
+    <ellipse cx="160" cy="80" rx="25" ry="70"/>
+    <ellipse cx="90" cy="70" rx="20" ry="55"/>
+  </g>
+  <g fill="#8B0000" opacity="0.6">
+    <polygon points="70,200 80,130 90,200"/>
+    <polygon points="100,200 110,140 120,200"/>
+  </g>
+  <g fill="#5a3010">
+    <circle cx="45" cy="110" r="14"/>
+    <rect x="36" y="124" width="18" height="50" rx="3"/>
+    <line x1="45" y1="110" x2="30" y2="140" stroke="#5a3010" stroke-width="8" stroke-linecap="round"/>
+    <line x1="45" y1="110" x2="60" y2="145" stroke="#5a3010" stroke-width="8" stroke-linecap="round"/>
+    <rect x="28" y="125" width="4" height="35" rx="2" fill="#704214" transform="rotate(-20 30 142)"/>
+    <polygon points="18,125 24,118 30,130" fill="#888"/>
+  </g>
+  <g fill="#704214">
+    <circle cx="90" cy="105" r="13"/>
+    <rect x="82" y="118" width="16" height="48" rx="3"/>
+    <line x1="90" y1="105" x2="75" y2="132" stroke="#704214" stroke-width="7" stroke-linecap="round"/>
+    <line x1="90" y1="105" x2="105" y2="135" stroke="#704214" stroke-width="7" stroke-linecap="round"/>
+    <rect x="108" y="118" width="4" height="30" rx="2" fill="#888" transform="rotate(25 110 133)"/>
+    <polygon points="120,110 126,103 130,118" fill="#888"/>
+  </g>
+  <g fill="#8B4513">
+    <circle cx="140" cy="108" r="12"/>
+    <rect x="133" y="120" width="14" height="45" rx="3"/>
+    <line x1="140" y1="108" x2="125" y2="133" stroke="#8B4513" stroke-width="7" stroke-linecap="round"/>
+    <line x1="140" y1="108" x2="155" y2="130" stroke="#8B4513" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g fill="#d4a017" opacity="0.8">
+    <circle cx="90" cy="95" r="10" fill="none" stroke="#d4a017" stroke-width="2"/>
+    <text x="86" y="100" font-size="10" fill="#d4a017">✝</text>
+  </g>
+</svg>`;
+
+const SVG_KRESHENIE = `<svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="kbg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#87CEEB"/><stop offset="60%" stop-color="#4a90c4"/><stop offset="100%" stop-color="#1a5580"/></linearGradient></defs>
+  <rect width="180" height="220" fill="url(#kbg)"/>
+  <ellipse cx="90" cy="40" rx="25" ry="25" fill="#FFD700" opacity="0.9"/>
+  <rect x="0" y="130" width="180" height="90" fill="#1a6699" opacity="0.7"/>
+  <g fill="rgba(255,255,255,0.3)">
+    <ellipse cx="30" cy="140" rx="25" ry="8"/>
+    <ellipse cx="100" cy="148" rx="35" ry="6"/>
+    <ellipse cx="160" cy="142" rx="20" ry="7"/>
+  </g>
+  <g fill="#c8a87a">
+    <circle cx="60" cy="128" r="10"/>
+    <rect x="52" y="138" width="16" height="35" rx="3"/>
+    <line x1="60" y1="128" x2="45" y2="150" stroke="#c8a87a" stroke-width="7" stroke-linecap="round"/>
+    <line x1="60" y1="128" x2="75" y2="152" stroke="#c8a87a" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g fill="#d4b896">
+    <circle cx="100" cy="122" r="12"/>
+    <rect x="91" y="134" width="18" height="40" rx="3" fill="#8B1A1A"/>
+    <line x1="100" y1="122" x2="83" y2="148" stroke="#8B1A1A" stroke-width="9" stroke-linecap="round"/>
+    <line x1="100" y1="122" x2="117" y2="148" stroke="#8B1A1A" stroke-width="9" stroke-linecap="round"/>
+    <text x="94" y="120" font-size="14" fill="#FFD700">✝</text>
+  </g>
+  <g fill="#c8a87a">
+    <circle cx="140" cy="125" r="10"/>
+    <rect x="132" y="135" width="16" height="35" rx="3" fill="#6b8fbf"/>
+    <line x1="140" y1="125" x2="125" y2="148" stroke="#6b8fbf" stroke-width="7" stroke-linecap="round"/>
+    <line x1="140" y1="125" x2="155" y2="148" stroke="#6b8fbf" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g fill="#5a3010" opacity="0.8">
+    <ellipse cx="25" cy="175" rx="12" ry="18" transform="rotate(-30 25 175)"/>
+    <line x1="25" y1="155" x2="20" y2="185" stroke="#5a3010" stroke-width="3"/>
+  </g>
+  <g fill="rgba(255,215,0,0.3)">
+    <ellipse cx="90" cy="140" rx="50" ry="15"/>
+  </g>
+</svg>`;
+
+const SVG_PECHENEGI = `<svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="pbg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#0d0800"/><stop offset="100%" stop-color="#2d1000"/></linearGradient></defs>
+  <rect width="180" height="220" fill="url(#pbg)"/>
+  <g fill="#FF4400" opacity="0.7">
+    <polygon points="10,200 25,150 35,200"/>
+    <polygon points="40,200 55,140 65,200"/>
+    <polygon points="115,200 128,145 140,200"/>
+    <polygon points="150,200 163,155 173,200"/>
+  </g>
+  <rect x="0" y="155" width="180" height="30" fill="#333" opacity="0.6"/>
+  <g fill="#8B4513">
+    <ellipse cx="35" cy="135" rx="20" ry="12" fill="#6b3a1f"/>
+    <circle cx="35" cy="122" r="11" fill="#8B4513"/>
+    <line x1="35" y1="135" x2="25" y2="160" stroke="#5a3010" stroke-width="8" stroke-linecap="round"/>
+    <line x1="35" y1="135" x2="45" y2="160" stroke="#5a3010" stroke-width="8" stroke-linecap="round"/>
+    <rect x="48" y="118" width="3" height="28" rx="1" fill="#704214"/>
+    <line x1="51" y1="116" x2="65" y2="105" stroke="#704214" stroke-width="2"/>
+  </g>
+  <g fill="#7a3510">
+    <ellipse cx="110" cy="130" rx="22" ry="13" fill="#6b3a1f"/>
+    <circle cx="110" cy="115" r="12" fill="#7a3510"/>
+    <line x1="110" y1="130" x2="98" y2="157" stroke="#5a3010" stroke-width="9" stroke-linecap="round"/>
+    <line x1="110" y1="130" x2="122" y2="157" stroke="#5a3010" stroke-width="9" stroke-linecap="round"/>
+    <line x1="126" y1="112" x2="155" y2="95" stroke="#704214" stroke-width="2"/>
+    <polygon points="155,89 162,98 150,100" fill="#c8a84b"/>
+  </g>
+  <rect x="0" y="148" width="180" height="8" rx="2" fill="#555" opacity="0.5"/>
+  <g fill="#c8a84b" opacity="0.6">
+    <polygon points="88,30 90,10 92,30 110,28 96,40 102,58 90,46 78,58 84,40 70,28"/>
+  </g>
+</svg>`;
+
+const SVG_RYURIK = `<svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="rbg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#0d1520"/><stop offset="100%" stop-color="#1a2535"/></linearGradient></defs>
+  <rect width="180" height="220" fill="url(#rbg)"/>
+  <g fill="#1a3a5c" opacity="0.8">
+    <path d="M0,160 Q45,145 90,155 Q135,165 180,150 L180,220 L0,220 Z"/>
+  </g>
+  <g fill="#c0c8d0">
+    <ellipse cx="40" cy="115" rx="25" ry="70" opacity="0.3"/>
+    <ellipse cx="140" cy="115" rx="25" ry="70" opacity="0.3"/>
+  </g>
+  <g>
+    <circle cx="90" cy="70" r="22" fill="#c8a87a"/>
+    <path d="M68,60 Q68,35 90,35 Q112,35 112,60" fill="#888" stroke="#666" stroke-width="1"/>
+    <ellipse cx="90" cy="38" rx="22" ry="8" fill="#999"/>
+    <line x1="90" y1="30" x2="90" y2="15" stroke="#aaa" stroke-width="3"/>
+    <polygon points="90,10 85,20 95,20" fill="#c8a84b"/>
+    <circle cx="78" cy="65" r="3" fill="#c0c0c0"/>
+    <circle cx="102" cy="65" r="3" fill="#c0c0c0"/>
+  </g>
+  <rect x="72" y="92" width="36" height="60" rx="3" fill="#708090"/>
+  <g fill="#556677">
+    <ellipse cx="72" cy="115" rx="15" ry="40" fill="#607080"/>
+    <ellipse cx="108" cy="115" rx="15" ry="40" fill="#607080"/>
+  </g>
+  <rect x="85" y="92" width="10" height="8" rx="2" fill="#8a9ab0"/>
+  <g fill="#c0c0c0">
+    <rect x="95" y="130" width="4" height="55" rx="1" fill="#aaa"/>
+    <ellipse cx="97" cy="128" rx="8" ry="5" fill="#c0c0c0"/>
+    <polygon points="97,185 93,178 101,178" fill="#888"/>
+  </g>
+  <g fill="#c8a84b">
+    <polygon points="90,20 87,30 93,30" opacity="0.8"/>
+    <rect x="82" y="92" width="16" height="4" rx="1" opacity="0.6"/>
+  </g>
+  <g fill="#c8a84b" opacity="0.5">
+    <ellipse cx="25" cy="175" rx="15" ry="30"/>
+    <ellipse cx="155" cy="170" rx="12" ry="25"/>
+  </g>
+</svg>`;
+
+const SVG_MONOMAKH = `<svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="mbg" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1a0505"/><stop offset="100%" stop-color="#2d1000"/></linearGradient></defs>
+  <rect width="180" height="220" fill="url(#mbg)"/>
+  <g fill="#c8a84b" opacity="0.15">
+    <polygon points="90,5 95,20 110,20 98,30 103,45 90,35 77,45 82,30 70,20 85,20"/>
+    <polygon points="90,8 93,17 103,17 95,23 98,33 90,27 82,33 85,23 77,17 87,17"/>
+  </g>
+  <circle cx="90" cy="72" r="22" fill="#c8a87a"/>
+  <path d="M68,62 Q65,38 90,35 Q115,38 112,62" fill="#8B1A1A" stroke="#6b1515" stroke-width="1"/>
+  <text x="84" y="55" font-size="14" fill="#c8a84b">✝</text>
+  <path d="M68,62 Q65,45 90,42 Q115,45 112,62" fill="none" stroke="#c8a84b" stroke-width="1.5" opacity="0.7"/>
+  <circle cx="78" cy="68" r="3" fill="#8B1A1A"/>
+  <circle cx="102" cy="68" r="3" fill="#8B1A1A"/>
+  <rect x="72" y="94" width="36" height="60" rx="3" fill="#8B1A1A"/>
+  <ellipse cx="72" cy="120" rx="16" ry="42" fill="#7a1515"/>
+  <ellipse cx="108" cy="120" rx="16" ry="42" fill="#7a1515"/>
+  <rect x="84" y="94" width="12" height="6" rx="2" fill="#a01a1a"/>
+  <g fill="#c8a84b" opacity="0.8">
+    <rect x="72" y="94" width="36" height="4" rx="1"/>
+    <rect x="72" y="152" width="36" height="2" rx="1"/>
+    <rect x="72" y="120" width="36" height="2" rx="1" opacity="0.4"/>
+  </g>
+  <g>
+    <rect x="95" y="132" width="4" height="50" rx="1" fill="#c0c0c0"/>
+    <ellipse cx="97" cy="130" rx="8" ry="5" fill="#d0d0d0"/>
+    <polygon points="97,182 93,175 101,175" fill="#aaa"/>
+  </g>
+  <g>
+    <rect x="58" y="130" width="24" height="35" rx="2" fill="#5a3010"/>
+    <rect x="59" y="131" width="22" height="33" rx="1" fill="#704214" opacity="0.8"/>
+    <line x1="62" y1="138" x2="79" y2="138" stroke="#c8a84b" stroke-width="1" opacity="0.6"/>
+    <line x1="62" y1="144" x2="79" y2="144" stroke="#c8a84b" stroke-width="1" opacity="0.6"/>
+    <line x1="62" y1="150" x2="79" y2="150" stroke="#c8a84b" stroke-width="1" opacity="0.6"/>
+  </g>
+  <g fill="#c8a84b" opacity="0.6">
+    <circle cx="90" cy="35" r="3"/>
+    <rect x="87" y="35" width="6" height="12" rx="1"/>
+  </g>
+</svg>`;
+
+// ============================================================
+// DATA
+// ============================================================
+
+const TEAM = [
+  { id: 1, name: 'Головина Ксения', role: 'Лидер команды, гейм-дизайнер', desc: 'Концепция игры, опросы, краудфандинг, связь с куратором.' },
+  { id: 2, name: 'Давыденко Климентий', role: 'Аналитик, со-гейм-дизайнер', desc: 'Совместная разработка концепции, расчёты рентабельности.' },
+  { id: 3, name: 'Седова София', role: 'Продюсер вёрстки, редактор правил', desc: 'Правила игры, физическая версия карт, расчёты рентабельности.' },
+  { id: 4, name: 'Петренко Данила', role: 'Арт-директор, веб-разработчик', desc: 'Дизайн карт, разработка сайта игры.' },
+];
+
+type CardCategory = 'Люди' | 'Сооружения' | 'Действия' | 'События' | 'Наследие';
+
+interface GameCardData {
+  id: number;
+  name: string;
+  type: CardCategory;
+  desc: string;
+  image?: string;
+  svg?: string;
+  cost?: string;
+  bonus?: string;
+}
+
+const CARDS: GameCardData[] = [
+  // ЛЮДИ
+  {
+    id: 1, name: 'Крестьянин', type: 'Люди',
+    desc: 'Приносит 2 Еды каждый раунд. Основа любого поселения.',
+    image: '/images/cards/krestyanin.png',
+    cost: '0', bonus: '+2 🌾',
+  },
+  {
+    id: 2, name: 'Дружинник', type: 'Люди',
+    desc: 'Даёт 1 Военную мощь. Защищает от направленных Действий.',
+    image: '/images/cards/druzhinnik.png',
+    cost: '1 🌾', bonus: '+1 ⚔️',
+  },
+  {
+    id: 3, name: 'Купец', type: 'Люди',
+    desc: 'Приносит 2 Монеты. Синергия с Торжищем удваивает доход.',
+    image: '/images/cards/kupets.png',
+    cost: '2 💰', bonus: '+2 💰',
+  },
+  // СООРУЖЕНИЯ
+  {
+    id: 4, name: 'Хоромы', type: 'Сооружения',
+    desc: 'Большой дом знатного боярина. Даёт +1 ПЗ и бонус к найму Людей.',
+    image: '/images/cards/horomy.png',
+    cost: '3 💰', bonus: '+1 ПЗ',
+  },
+  {
+    id: 5, name: 'Крепость', type: 'Сооружения',
+    desc: 'Мощная стена с башнями. Даёт +2 Военной мощи и защищает от Набегов.',
+    image: '/images/cards/krepost.png',
+    cost: '4 💰', bonus: '+2 ⚔️',
+  },
+  // ДЕЙСТВИЯ
+  {
+    id: 6, name: 'Набег', type: 'Действия',
+    desc: 'Выберите цель — соперник теряет 1 Военную мощь. Дружинник может отразить.',
+    svg: SVG_NABEG,
+    cost: '1 ⚔️', bonus: '−1 ⚔️ врагу',
+  },
+  {
+    id: 7, name: 'Урожай', type: 'Действия',
+    desc: 'Соберите богатый урожай — получите 3 Еды немедленно.',
+    svg: SVG_UROZHAY,
+    cost: '0', bonus: '+3 🌾',
+  },
+  // СОБЫТИЯ
+  {
+    id: 8, name: 'Восстание Древлян', type: 'События',
+    desc: 'Игрок с наибольшим числом Сооружений теряет 2 Еды или 1 Дружинника. Остальные платят 1 Монету.',
+    svg: SVG_VOSSTANIE,
+    cost: '—', bonus: 'Штраф',
+  },
+  {
+    id: 9, name: 'Крещение Руси', type: 'События',
+    desc: '988 г. Выбор: принять веру (+2 ПЗ, −1 Военная мощь) или заплатить 2 Монеты.',
+    svg: SVG_KRESHENIE,
+    cost: '—', bonus: 'Выбор',
+  },
+  {
+    id: 10, name: 'Набег Печенегов', type: 'События',
+    desc: 'Каждый игрок теряет 1 Военную мощь. Кто не может — теряет 2 Монеты.',
+    svg: SVG_PECHENEGI,
+    cost: '—', bonus: '−1 ⚔️ всем',
+  },
+  // НАСЛЕДИЕ
+  {
+    id: 11, name: 'Рюрик', type: 'Наследие',
+    desc: 'Варяжский князь. Раз за раунд можно взять 1 дополнительную карту бесплатно. +3 ПЗ в финале.',
+    svg: SVG_RYURIK,
+    cost: 'Аукцион', bonus: '+3 ПЗ',
+  },
+  {
+    id: 12, name: 'Мономах', type: 'Наследие',
+    desc: 'Князь-мудрец. Игнорируй одно Событие за игру. Каждая книга (Сооружение) даёт +1 ПЗ.',
+    svg: SVG_MONOMAKH,
+    cost: 'Аукцион', bonus: '+2 ПЗ',
+  },
+];
+
+const CATEGORY_FILTERS: { key: CardCategory | 'Все'; label: string }[] = [
+  { key: 'Все', label: 'Все карты' },
+  { key: 'Люди', label: 'Люди' },
+  { key: 'Сооружения', label: 'Сооружения' },
+  { key: 'Действия', label: 'Действия' },
+  { key: 'События', label: 'События' },
+  { key: 'Наследие', label: 'Наследие' },
+];
+
+const CATEGORY_COLORS: Record<CardCategory, { bg: string; text: string; border: string }> = {
+  'Люди':       { bg: '#2d5a3d', text: '#a8d5b5', border: '#4a7c59' },
+  'Сооружения': { bg: '#5a4a1a', text: '#d5c07a', border: '#8a7030' },
+  'Действия':   { bg: '#1a2d5a', text: '#7aabde', border: '#2a4a8a' },
+  'События':    { bg: '#5a1a1a', text: '#de7a7a', border: '#8a2a2a' },
+  'Наследие':   { bg: '#3d1a5a', text: '#c87add', border: '#6a2a8a' },
+};
+
+const RULES_ACTIONS = [
+  { action: 'Взять 2 карты', icon: '🃏', desc: 'Возьмите 2 карты из колоды Ресурсов. Если на руке более 9 — сбросьте лишние.' },
+  { action: 'Разыграть Люди', icon: '👥', desc: 'Положите карту в Семью и немедленно получите ресурсы. Синергии активируются сразу.' },
+  { action: 'Разыграть Сооружение', icon: '🏰', desc: 'Заплатите стоимость постройки, выложите карту в Семью и получите бонус.' },
+  { action: 'Разыграть Действие', icon: '⚔️', desc: 'Выберите одного игрока-цель, примените эффект карты, затем карта уходит в сброс.' },
+  { action: 'Активировать способность', icon: '✨', desc: 'Используйте активную способность карты из Семьи. Только один раз за раунд.' },
+  { action: 'Сбросить карту', icon: '🗑️', desc: 'Сбросьте 1 карту с руки — получите взамен 1 Монету.' },
+  { action: 'Обмен ресурсов', icon: '🔄', desc: '3 Еды → 2 Монеты; 3 Монеты → 2 ВМ; 3 ВМ → 2 Еды. Один обмен за ход.' },
+  { action: 'Пропустить', icon: '⏭️', desc: 'Пропустите свой ход. Когда все игроки подряд пропустили — фаза Развития завершается.' },
+];
+
+// ============================================================
+// COMPONENTS
+// ============================================================
+
+function OrnamentDivider() {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', margin: '1.5rem 0' }}>
+      <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to right, transparent, var(--gold), transparent)' }} />
+      <span style={{ color: 'var(--gold)', fontSize: '1rem' }}>✦</span>
+      <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to right, transparent, var(--gold), transparent)' }} />
+    </div>
+  );
+}
+
+// ---- GAME CARD ----
+function GameCard({ card }: { card: GameCardData }) {
+  const cat = CATEGORY_COLORS[card.type];
+  return (
+    <div className="card-scene" style={{ width: '175px', height: '275px', flexShrink: 0 }}>
+      <div className="card-inner">
+        {/* BACK */}
+        <div className="card-face" style={{ borderRadius: '12px', overflow: 'hidden', border: '2px solid var(--gold)' }}>
+          <img src="/images/card-back.png" alt="Рубашка" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <div style={{ position: 'absolute', inset: '7px', border: '1px solid rgba(201,168,76,0.35)', borderRadius: '8px', pointerEvents: 'none' }} />
+          <div style={{ position: 'absolute', bottom: '12px', left: '50%', transform: 'translateX(-50%)', fontFamily: 'Cinzel, serif', fontSize: '0.5rem', color: 'rgba(201,168,76,0.5)', letterSpacing: '0.2em', whiteSpace: 'nowrap' }}>ВЕХИ ВРЕМЕНИ</div>
+        </div>
+
+        {/* FRONT */}
+        <div className="card-face card-front" style={{
+          background: 'linear-gradient(160deg, #1e0c0c 0%, #130808 100%)',
+          border: `2px solid ${cat.border}`,
+          borderRadius: '12px',
+          display: 'flex',
+          flexDirection: 'column',
+          overflow: 'hidden',
+        }}>
+          {/* Type badge */}
+          <div style={{ background: cat.bg, padding: '3px 0', textAlign: 'center', borderBottom: `1px solid ${cat.border}` }}>
+            <span style={{ fontFamily: 'Cinzel, serif', fontSize: '0.55rem', color: cat.text, letterSpacing: '0.15em', textTransform: 'uppercase' }}>{card.type}</span>
+          </div>
+
+          {/* Illustration */}
+          <div style={{ height: '115px', overflow: 'hidden', borderBottom: `1px solid ${cat.border}`, position: 'relative', flexShrink: 0, background: '#0d0505' }}>
+            {card.image ? (
+              <img src={card.image} alt={card.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            ) : card.svg ? (
+              <div dangerouslySetInnerHTML={{ __html: card.svg }} style={{ width: '100%', height: '100%' }} />
+            ) : null}
+            {/* Cost badge */}
+            {card.cost && (
+              <div style={{ position: 'absolute', top: '4px', right: '4px', background: 'rgba(0,0,0,0.75)', border: `1px solid ${cat.border}`, borderRadius: '4px', padding: '1px 5px', fontSize: '0.58rem', color: cat.text, fontFamily: 'Cinzel, serif' }}>
+                {card.cost}
+              </div>
+            )}
+          </div>
+
+          {/* Name */}
+          <div style={{ padding: '5px 7px 3px', textAlign: 'center', borderBottom: `1px solid rgba(201,168,76,0.15)` }}>
+            <div style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '0.82rem', fontWeight: 700, lineHeight: 1.2 }}>{card.name}</div>
+          </div>
+
+          {/* Description */}
+          <div style={{ padding: '5px 7px', flex: 1, overflow: 'hidden' }}>
+            <p style={{ color: 'var(--parchment-dark)', fontSize: '0.65rem', lineHeight: 1.45, margin: 0, fontStyle: 'italic' }}>{card.desc}</p>
+          </div>
+
+          {/* Bonus footer */}
+          {card.bonus && (
+            <div style={{ background: cat.bg, padding: '3px 7px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '4px', borderTop: `1px solid ${cat.border}` }}>
+              <span style={{ fontSize: '0.6rem', color: cat.text, fontFamily: 'Cinzel, serif', fontWeight: 700 }}>{card.bonus}</span>
+            </div>
+          )}
+
+          {/* Corner marks */}
+          {['tl', 'tr', 'bl', 'br'].map(p => (
+            <div key={p} style={{
+              position: 'absolute',
+              top: p.startsWith('t') ? '5px' : 'auto',
+              bottom: p.startsWith('b') ? '5px' : 'auto',
+              left: p.endsWith('l') ? '5px' : 'auto',
+              right: p.endsWith('r') ? '5px' : 'auto',
+              color: cat.border, fontSize: '0.45rem',
+            }}>◆</div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---- TEAM CARD ----
+function TeamCard({ member, index }: { member: typeof TEAM[0]; index: number }) {
+  return (
+    <div className="team-card parchment-panel rounded-lg p-6 flex flex-col items-center text-center gap-3" style={{ borderColor: 'rgba(201,168,76,0.25)' }}>
+      <div style={{ width: '100px', height: '100px', borderRadius: '50%', border: '2px solid var(--gold)', overflow: 'hidden', background: 'linear-gradient(135deg, #3a1515, #5C0F0F)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 20px rgba(201,168,76,0.15)', flexShrink: 0, position: 'relative' }}>
+        <img src="/images/team-placeholder.png" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.5, position: 'absolute', inset: 0 }} />
+        <span style={{ fontFamily: 'Cinzel, serif', fontSize: '2.2rem', color: 'var(--gold)', fontWeight: 700, position: 'relative', zIndex: 1 }}>{member.name.charAt(0)}</span>
+      </div>
+      <div style={{ fontFamily: 'Cinzel, serif', fontSize: '0.55rem', color: 'var(--gold-dark)', letterSpacing: '0.2em' }}>✦ {String(index + 1).padStart(2, '0')} ✦</div>
+      <h3 style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '1rem', fontWeight: 700, margin: 0, lineHeight: 1.3 }}>{member.name}</h3>
+      <div style={{ color: 'var(--crimson-light)', fontSize: '0.8rem', fontStyle: 'italic', borderBottom: '1px solid rgba(201,168,76,0.2)', paddingBottom: '0.5rem', width: '100%' }}>{member.role}</div>
+      <p style={{ color: 'var(--parchment-dark)', fontSize: '0.85rem', lineHeight: 1.5, margin: 0 }}>{member.desc}</p>
+    </div>
+  );
+}
+
+// ---- NAVBAR ----
+function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    const h = () => setScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', h);
+    return () => window.removeEventListener('scroll', h);
+  }, []);
+  const links = [
+    { href: '#about', label: 'Об игре' },
+    { href: '#gallery', label: 'Карты' },
+    { href: '#rules', label: 'Правила' },
+    { href: '#team', label: 'Команда' },
+    { href: '#contacts', label: 'Контакты' },
+  ];
+  return (
+    <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000, transition: 'all 0.3s', background: scrolled ? 'rgba(26,10,10,0.97)' : 'rgba(26,10,10,0.65)', backdropFilter: 'blur(12px)', borderBottom: scrolled ? '1px solid rgba(201,168,76,0.3)' : '1px solid transparent' }}>
+      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '68px' }}>
+        <a href="#hero" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
+          <img src="/images/logo.png" alt="Лого" style={{ height: '42px', width: '42px', objectFit: 'contain', borderRadius: '50%', border: '1px solid var(--gold-dark)' }} />
+          <div>
+            <div style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '0.95rem', fontWeight: 700, letterSpacing: '0.1em', lineHeight: 1.1 }}>Вехи</div>
+            <div style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold-dark)', fontSize: '0.65rem', letterSpacing: '0.15em' }}>Времени</div>
+          </div>
+        </a>
+        <div className="hidden md:flex" style={{ gap: '2rem' }}>
+          {links.map(l => <a key={l.href} href={l.href} className="nav-link">{l.label}</a>)}
+        </div>
+        <button className="md:hidden" onClick={() => setMenuOpen(!menuOpen)} style={{ background: 'none', border: 'none', color: 'var(--gold)', fontSize: '1.5rem', cursor: 'pointer', padding: '0.5rem' }}>
+          {menuOpen ? '✕' : '☰'}
+        </button>
+      </div>
+      {menuOpen && (
+        <div style={{ background: 'rgba(26,10,10,0.98)', borderTop: '1px solid rgba(201,168,76,0.2)', padding: '1rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          {links.map(l => <a key={l.href} href={l.href} className="nav-link" style={{ fontSize: '1rem' }} onClick={() => setMenuOpen(false)}>{l.label}</a>)}
+        </div>
+      )}
+    </nav>
+  );
+}
+
+// ---- INTERACTIVE RULES ----
+type RuleTab = 'goal' | 'components' | 'preparation' | 'phase1' | 'phase2' | 'phase3' | 'special';
+
+const RULE_TABS: { key: RuleTab; label: string; icon: string }[] = [
+  { key: 'goal', label: 'Цель', icon: '🌟' },
+  { key: 'components', label: 'Компоненты', icon: '🎲' },
+  { key: 'preparation', label: 'Подготовка', icon: '📋' },
+  { key: 'phase1', label: 'Фаза I', icon: '📜' },
+  { key: 'phase2', label: 'Фаза II', icon: '⚔️' },
+  { key: 'phase3', label: 'Фаза III', icon: '🏆' },
+  { key: 'special', label: 'Особые', icon: '📌' },
+];
+
+function RulesContent({ tab }: { tab: RuleTab }) {
+  const style = { color: 'var(--parchment-dark)', lineHeight: 1.8, fontSize: '0.97rem' };
+
+  if (tab === 'goal') return (
+    <div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
+        <span style={{ fontSize: '3rem' }}>🌟</span>
+        <div>
+          <h3 style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '1.4rem', margin: '0 0 0.25rem 0' }}>Цель игры</h3>
+          <p style={{ ...style, margin: 0, fontSize: '1.05rem' }}>Накопить больше всех <strong style={{ color: 'var(--gold)' }}>Победных Звёзд (ПЗ)</strong> после четырёх эпох</p>
+        </div>
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
+        {[
+          { icon: '🌾', title: '3 ресурса', sub: '= 1 Победная Звезда' },
+          { icon: '🏰', title: 'Сооружение', sub: '= +1 Победная Звезда' },
+          { icon: '👑', title: 'Карта Наследия', sub: '= бонусные ПЗ в финале' },
+        ].map((item, i) => (
+          <div key={i} style={{ background: 'rgba(139,26,26,0.15)', border: '1px solid rgba(201,168,76,0.2)', borderRadius: '8px', padding: '1rem', textAlign: 'center' }}>
+            <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>{item.icon}</div>
+            <div style={{ fontFamily: 'Cinzel, serif', color: 'var(--parchment)', fontSize: '0.9rem', fontWeight: 600 }}>{item.title}</div>
+            <div style={{ color: 'var(--gold)', fontSize: '0.8rem', marginTop: '0.25rem' }}>{item.sub}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ marginTop: '1.5rem', padding: '1rem 1.25rem', background: 'rgba(201,168,76,0.07)', border: '1px solid rgba(201,168,76,0.2)', borderRadius: '8px', ...style }}>
+        <strong style={{ color: 'var(--parchment)' }}>Итог игры:</strong> После финальной (4-й) эпохи все игроки подсчитывают общее число ПЗ. Тот, у кого их больше всего — <strong style={{ color: 'var(--gold)' }}>побеждает</strong> и вписывает своё имя в историю Древней Руси!
+      </div>
+    </div>
+  );
+
+  if (tab === 'components') return (
+    <div>
+      <h3 style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '1.3rem', marginBottom: '1.25rem' }}>Компоненты игры</h3>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '0.75rem' }}>
+        {[
+          { icon: '🃏', count: '110', label: 'Карт Ресурсов', sub: 'Люди, Сооружения, Действия' },
+          { icon: '📜', count: '20', label: 'Карт Событий', sub: 'Отдельная колода' },
+          { icon: '👑', count: '12', label: 'Карт Наследия', sub: 'Уникальные вечные бонусы' },
+          { icon: '🌾', count: '∞', label: 'Жетонов Еды', sub: 'Лимит 10 у каждого' },
+          { icon: '💰', count: '∞', label: 'Жетонов Монет', sub: 'Лимит 10 у каждого' },
+          { icon: '⚔️', count: '∞', label: 'Жетонов ВМ', sub: 'Военная мощь, лимит 10' },
+          { icon: '📊', count: '4', label: 'Раунда (Эпохи)', sub: 'Трек раундов' },
+          { icon: '🎯', count: '6', label: 'Цветов маркеров', sub: 'Для 2–7 игроков' },
+        ].map((c, i) => (
+          <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.75rem 1rem', background: 'rgba(42,16,16,0.6)', border: '1px solid rgba(201,168,76,0.15)', borderRadius: '8px' }}>
+            <span style={{ fontSize: '1.5rem', flexShrink: 0 }}>{c.icon}</span>
+            <div>
+              <div style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '1rem', fontWeight: 700, lineHeight: 1 }}>{c.count}</div>
+              <div style={{ color: 'var(--parchment)', fontSize: '0.85rem', fontWeight: 600 }}>{c.label}</div>
+              <div style={{ color: 'var(--parchment-dark)', fontSize: '0.75rem', fontStyle: 'italic' }}>{c.sub}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  if (tab === 'preparation') return (
+    <div>
+      <h3 style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '1.3rem', marginBottom: '1.25rem' }}>Подготовка к игре</h3>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        {[
+          { n: '1', icon: '🃏', title: 'Раздать стартовые карты', desc: 'Перемешать колоду Ресурсов. Каждый игрок получает набор «Усадьба»: 1 Крестьянин (кладётся в Семью бесплатно) + 4 случайные карты на руку.' },
+          { n: '2', icon: '🌾', title: 'Раздать стартовые ресурсы', desc: 'Каждый игрок получает: 3 Еды, 3 Монеты, 1 Военную мощь.' },
+          { n: '3', icon: '👑', title: 'Выложить карты Наследия', desc: 'На стол кладётся количество карт Наследия равное числу игроков минус 1 (например при 7 игроках — 6 карт).' },
+          { n: '4', icon: '📜', title: 'Положить колоду Событий', desc: 'Перемешать и положить рядом с колодой Ресурсов.' },
+          { n: '5', icon: '🎲', title: 'Определить первого игрока', desc: 'Бросить кубик. Наибольший результат — начинает игру.' },
+        ].map(step => (
+          <div key={step.n} style={{ display: 'flex', gap: '1rem', padding: '0.9rem 1.1rem', background: 'rgba(42,16,16,0.5)', border: '1px solid rgba(201,168,76,0.15)', borderRadius: '8px', alignItems: 'flex-start' }}>
+            <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'var(--crimson-dark)', border: '1px solid var(--gold-dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '0.85rem', fontWeight: 700, flexShrink: 0 }}>{step.n}</div>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.25rem' }}>
+                <span>{step.icon}</span>
+                <strong style={{ color: 'var(--parchment)', fontFamily: 'Cinzel, serif', fontSize: '0.9rem' }}>{step.title}</strong>
+              </div>
+              <p style={{ ...style, margin: 0, fontSize: '0.9rem' }}>{step.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  if (tab === 'phase1') return (
+    <div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
+        <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: 'var(--crimson-dark)', border: '2px solid var(--gold-dark)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', flexShrink: 0 }}>📜</div>
+        <div>
+          <div style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold-dark)', fontSize: '0.7rem', letterSpacing: '0.2em' }}>ФАЗА ПЕРВАЯ</div>
+          <h3 style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '1.4rem', margin: 0 }}>Событие</h3>
+        </div>
+      </div>
+      <p style={style}>Открывается верхняя карта колоды <strong style={{ color: 'var(--parchment)' }}>Событий</strong>. Историческое событие касается всех игроков одновременно.</p>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', margin: '1.25rem 0' }}>
+        <div style={{ padding: '1rem', background: 'rgba(139,26,26,0.2)', border: '1px solid rgba(139,26,26,0.4)', borderRadius: '8px' }}>
+          <div style={{ fontFamily: 'Cinzel, serif', color: '#de7a7a', fontSize: '0.85rem', marginBottom: '0.5rem' }}>⚡ Вариант А</div>
+          <p style={{ ...style, margin: 0, fontSize: '0.9rem' }}>Принять штраф события (указан на карте).</p>
+        </div>
+        <div style={{ padding: '1rem', background: 'rgba(42,88,42,0.2)', border: '1px solid rgba(42,88,42,0.4)', borderRadius: '8px' }}>
+          <div style={{ fontFamily: 'Cinzel, serif', color: '#7add7a', fontSize: '0.85rem', marginBottom: '0.5rem' }}>💰 Вариант Б</div>
+          <p style={{ ...style, margin: 0, fontSize: '0.9rem' }}>Заплатить ресурсами (если карта предоставляет альтернативу).</p>
+        </div>
+      </div>
+      <div style={{ padding: '1rem', background: 'rgba(201,168,76,0.07)', border: '1px solid rgba(201,168,76,0.2)', borderRadius: '8px' }}>
+        <p style={{ ...style, margin: 0 }}>💡 <em>Некоторые карты Событий не дают выбора — эффект применяется ко всем автоматически. Карта Наследия <strong style={{ color: 'var(--parchment)' }}>Мономах</strong> позволяет полностью игнорировать одно Событие за игру.</em></p>
+      </div>
+    </div>
+  );
+
+  if (tab === 'phase2') return (
+    <div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
+        <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: '#1a2d5a', border: '2px solid #2a4a8a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', flexShrink: 0 }}>⚔️</div>
+        <div>
+          <div style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold-dark)', fontSize: '0.7rem', letterSpacing: '0.2em' }}>ФАЗА ВТОРАЯ</div>
+          <h3 style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '1.4rem', margin: 0 }}>Развитие</h3>
+        </div>
+      </div>
+      <p style={{ ...style, marginBottom: '1rem' }}>В свой ход каждый игрок выбирает <strong style={{ color: 'var(--parchment)' }}>одно действие</strong> из таблицы ниже. Ходы идут по кругу.</p>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+        {RULES_ACTIONS.map((row, i) => (
+          <div key={i} style={{ display: 'flex', gap: '0.75rem', padding: '0.65rem 0.9rem', background: i % 2 === 0 ? 'rgba(42,16,16,0.5)' : 'rgba(32,10,10,0.4)', border: '1px solid rgba(201,168,76,0.1)', borderRadius: '6px', alignItems: 'flex-start' }}>
+            <span style={{ fontSize: '1.1rem', flexShrink: 0, marginTop: '1px' }}>{row.icon}</span>
+            <div>
+              <div style={{ fontFamily: 'Cinzel, serif', color: 'var(--parchment)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '2px' }}>{row.action}</div>
+              <div style={{ color: 'var(--parchment-dark)', fontSize: '0.82rem' }}>{row.desc}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{ marginTop: '1rem', padding: '0.75rem 1rem', background: 'rgba(201,168,76,0.07)', borderLeft: '3px solid var(--gold-dark)', borderRadius: '0 6px 6px 0' }}>
+        <p style={{ ...style, margin: 0, fontSize: '0.88rem', fontStyle: 'italic' }}>Фаза завершается, когда все игроки подряд пропустили ход или колода Ресурсов закончилась.</p>
+      </div>
+    </div>
+  );
+
+  if (tab === 'phase3') return (
+    <div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
+        <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: '#3d1a5a', border: '2px solid #6a2a8a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', flexShrink: 0 }}>🏆</div>
+        <div>
+          <div style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold-dark)', fontSize: '0.7rem', letterSpacing: '0.2em' }}>ФАЗА ТРЕТЬЯ</div>
+          <h3 style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '1.4rem', margin: 0 }}>Подсчёт и Аукцион Наследия</h3>
+        </div>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        {[
+          { icon: '🍖', title: 'Содержание войск', desc: 'Каждый Дружинник «съедает» 1 Еду. Если Еды не хватает — сбросьте Дружинника или заплатите 2 Монеты за каждого.' },
+          { icon: '⭐', title: 'Подсчёт ПЗ', desc: 'Каждые 3 ресурса (любых) = 1 ПЗ. Каждое Сооружение = +1 ПЗ. Карты Наследия дают бонусы согласно тексту.' },
+          { icon: '📝', title: 'Аукцион (закрытые ставки)', desc: 'Игроки тайно записывают ставку (количество Монет). Одновременно вскрывают. Победители выбирают карты Наследия по убыванию ставок — по одной карте каждый.' },
+          { icon: '🎁', title: 'Утешительный приз', desc: 'Кто ничего не купил на аукционе — получает 2 Монеты компенсации.' },
+          { icon: '🗑️', title: 'Сброс', desc: 'Все карты Семьи и руки (кроме Наследия) уходят в общий сброс. Начинается следующая эпоха.' },
+        ].map((s, i) => (
+          <div key={i} style={{ display: 'flex', gap: '0.9rem', padding: '0.85rem 1rem', background: 'rgba(42,16,16,0.5)', border: '1px solid rgba(201,168,76,0.12)', borderRadius: '8px', alignItems: 'flex-start' }}>
+            <span style={{ fontSize: '1.4rem', flexShrink: 0 }}>{s.icon}</span>
+            <div>
+              <div style={{ fontFamily: 'Cinzel, serif', color: 'var(--parchment)', fontSize: '0.88rem', fontWeight: 600, marginBottom: '3px' }}>{s.title}</div>
+              <p style={{ ...style, margin: 0, fontSize: '0.88rem' }}>{s.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
+  if (tab === 'special') return (
+    <div>
+      <h3 style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '1.3rem', marginBottom: '1.25rem' }}>Важные правила</h3>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
+        {[
+          { icon: '🔒', title: 'Лимит хранилища', color: '#8a2a2a', borderC: 'rgba(139,42,42,0.4)', desc: 'Нельзя хранить более 10 единиц каждого ресурса. Излишки автоматически сгорают в конце фазы Подсчёта.' },
+          { icon: '🔄', title: 'Муллиган', color: '#2a5a2a', borderC: 'rgba(42,90,42,0.4)', desc: 'Один раз за всю игру (начиная со 2-го раунда): сбросьте всю руку и возьмите 5 новых карт.' },
+          { icon: '🤝', title: 'Синергии', color: '#2a3a5a', borderC: 'rgba(42,58,90,0.4)', desc: 'Работают только если все нужные карты одновременно находятся в Семье. Убрали одну — синергия ломается.' },
+          { icon: '🛡️', title: 'Защита Дружинника', color: '#5a4a2a', borderC: 'rgba(90,74,42,0.4)', desc: 'Раз за раунд игрок может сбросить Дружинника, чтобы полностью отменить направленное на него Действие. На События не распространяется.' },
+        ].map((r, i) => (
+          <div key={i} style={{ padding: '1.1rem', background: `rgba(${r.color.slice(1).match(/../g)?.map(h => parseInt(h, 16)).join(',')},0.15)`, border: `1px solid ${r.borderC}`, borderRadius: '10px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.6rem' }}>
+              <span style={{ fontSize: '1.3rem' }}>{r.icon}</span>
+              <span style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '0.92rem', fontWeight: 700 }}>{r.title}</span>
+            </div>
+            <p style={{ ...style, margin: 0, fontSize: '0.88rem' }}>{r.desc}</p>
+          </div>
+        ))}
+      </div>
+      <div style={{ marginTop: '1.5rem', padding: '1rem 1.25rem', background: 'rgba(201,168,76,0.07)', border: '1px solid rgba(201,168,76,0.2)', borderRadius: '8px' }}>
+        <p style={{ ...style, margin: 0, fontSize: '0.9rem' }}>
+          🎯 <strong style={{ color: 'var(--parchment)' }}>Напоминание:</strong> Лимит руки — 9 карт. При взятии карт сверх лимита сбросьте лишние на ваш выбор. Наследия не занимают место в руке.
+        </p>
+      </div>
+    </div>
+  );
+
+  return null;
+}
+
+function InteractiveRules() {
+  const [active, setActive] = useState<RuleTab>('goal');
+  const activeTab = RULE_TABS.find(t => t.key === active)!;
+
+  return (
+    <div>
+      {/* Tab bar */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem', justifyContent: 'center' }}>
+        {RULE_TABS.map(tab => {
+          const isActive = active === tab.key;
+          return (
+            <button
+              key={tab.key}
+              onClick={() => setActive(tab.key)}
+              style={{
+                fontFamily: 'Cinzel, serif',
+                fontSize: '0.78rem',
+                letterSpacing: '0.06em',
+                padding: '0.55rem 1.1rem',
+                border: `1px solid ${isActive ? 'var(--gold)' : 'rgba(201,168,76,0.25)'}`,
+                borderRadius: '6px',
+                cursor: 'pointer',
+                transition: 'all 0.25s',
+                background: isActive ? 'linear-gradient(135deg, rgba(139,26,26,0.7), rgba(92,15,15,0.8))' : 'rgba(26,10,10,0.6)',
+                color: isActive ? 'var(--gold)' : 'var(--parchment-dark)',
+                boxShadow: isActive ? '0 0 15px rgba(201,168,76,0.2)' : 'none',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+              }}
+            >
+              <span>{tab.icon}</span>
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Step indicator */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', marginBottom: '1.5rem' }}>
+          {RULE_TABS.map((tab) => (
+            <div key={tab.key} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+              <div
+                onClick={() => setActive(tab.key)}
+                style={{
+                  width: active === tab.key ? '28px' : '8px',
+                  height: '8px',
+                  borderRadius: '4px',
+                  background: active === tab.key ? 'var(--gold)' : 'rgba(201,168,76,0.25)',
+                  transition: 'all 0.3s',
+                  cursor: 'pointer',
+                }}
+              />
+            </div>
+          ))}
+      </div>
+
+      {/* Content card */}
+      <div
+        key={active}
+        className="parchment-panel rounded-xl p-6 md:p-8"
+        style={{
+          borderColor: 'rgba(201,168,76,0.3)',
+          animation: 'fadeInUp 0.35s ease forwards',
+          minHeight: '320px',
+        }}
+      >
+        <RulesContent tab={active} />
+      </div>
+
+      {/* Navigation buttons */}
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '1rem', gap: '1rem' }}>
+        <button
+          onClick={() => {
+            const idx = RULE_TABS.findIndex(t => t.key === active);
+            if (idx > 0) setActive(RULE_TABS[idx - 1].key);
+          }}
+          style={{
+            fontFamily: 'Cinzel, serif',
+            fontSize: '0.8rem',
+            padding: '0.6rem 1.25rem',
+            border: '1px solid rgba(201,168,76,0.3)',
+            borderRadius: '6px',
+            background: 'rgba(26,10,10,0.7)',
+            color: RULE_TABS.findIndex(t => t.key === active) === 0 ? 'rgba(201,168,76,0.3)' : 'var(--gold)',
+            cursor: RULE_TABS.findIndex(t => t.key === active) === 0 ? 'not-allowed' : 'pointer',
+            display: 'flex', alignItems: 'center', gap: '0.5rem',
+          }}
+          disabled={RULE_TABS.findIndex(t => t.key === active) === 0}
+        >
+          ← Назад
+        </button>
+
+        <div style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold-dark)', fontSize: '0.75rem', display: 'flex', alignItems: 'center' }}>
+          {activeTab.icon} {activeTab.label}
+        </div>
+
+        <button
+          onClick={() => {
+            const idx = RULE_TABS.findIndex(t => t.key === active);
+            if (idx < RULE_TABS.length - 1) setActive(RULE_TABS[idx + 1].key);
+          }}
+          style={{
+            fontFamily: 'Cinzel, serif',
+            fontSize: '0.8rem',
+            padding: '0.6rem 1.25rem',
+            border: '1px solid rgba(201,168,76,0.3)',
+            borderRadius: '6px',
+            background: RULE_TABS.findIndex(t => t.key === active) === RULE_TABS.length - 1 ? 'rgba(26,10,10,0.7)' : 'linear-gradient(135deg, rgba(139,26,26,0.6), rgba(92,15,15,0.7))',
+            color: RULE_TABS.findIndex(t => t.key === active) === RULE_TABS.length - 1 ? 'rgba(201,168,76,0.3)' : 'var(--gold)',
+            cursor: RULE_TABS.findIndex(t => t.key === active) === RULE_TABS.length - 1 ? 'not-allowed' : 'pointer',
+            display: 'flex', alignItems: 'center', gap: '0.5rem',
+          }}
+          disabled={RULE_TABS.findIndex(t => t.key === active) === RULE_TABS.length - 1}
+        >
+          Вперёд →
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================
+// MAIN APP
+// ============================================================
+export default function App() {
+  const galleryRef = useRef<HTMLDivElement>(null);
+  const [activeFilter, setActiveFilter] = useState<CardCategory | 'Все'>('Все');
+
+  const filteredCards = activeFilter === 'Все' ? CARDS : CARDS.filter(c => c.type === activeFilter);
+
+  const scrollGallery = (dir: 'left' | 'right') => {
+    if (galleryRef.current) {
+      galleryRef.current.scrollBy({ left: dir === 'right' ? 320 : -320, behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div style={{ minHeight: '100vh', background: 'var(--dark-bg)' }}>
+      <Navbar />
+
+      {/* ============================================================ HERO */}
+      <section id="hero" style={{ minHeight: '100vh', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/images/hero-bg.jpg)', backgroundSize: 'cover', backgroundPosition: 'center', filter: 'brightness(0.35)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(26,10,10,0.3) 0%, rgba(26,10,10,0.05) 40%, rgba(26,10,10,1) 100%)' }} />
+        <div style={{ position: 'relative', textAlign: 'center', padding: '2rem', maxWidth: '900px', zIndex: 2 }}>
+          <div className="animate-float" style={{ marginBottom: '1.75rem' }}>
+            <img src="/images/logo.png" alt="Логотип" style={{ width: '130px', height: '130px', objectFit: 'contain', borderRadius: '50%', border: '2px solid var(--gold-dark)', boxShadow: '0 0 50px rgba(201,168,76,0.3)', margin: '0 auto' }} />
+          </div>
+          <div style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold-dark)', fontSize: '0.75rem', letterSpacing: '0.35em', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
+            Карточная стратегия · Эпоха Древней Руси
+          </div>
+          <h1 style={{ fontFamily: 'Cinzel, serif', fontSize: 'clamp(3.2rem, 9vw, 6.5rem)', fontWeight: 900, color: 'var(--gold)', margin: '0 0 0.1rem', lineHeight: 1, textShadow: '0 0 80px rgba(201,168,76,0.45), 0 4px 20px rgba(0,0,0,0.9)', letterSpacing: '0.06em' }}>ВЕХИ</h1>
+          <h1 style={{ fontFamily: 'Cinzel, serif', fontSize: 'clamp(3.2rem, 9vw, 6.5rem)', fontWeight: 900, color: 'var(--parchment)', margin: '0 0 1.75rem', lineHeight: 1, textShadow: '0 4px 20px rgba(0,0,0,0.9)', letterSpacing: '0.1em' }}>ВРЕМЕНИ</h1>
+          <p style={{ color: 'var(--parchment-dark)', fontSize: 'clamp(0.95rem, 2.5vw, 1.2rem)', fontStyle: 'italic', lineHeight: 1.7, marginBottom: '2.5rem', maxWidth: '620px', margin: '0 auto 2.5rem' }}>
+            Проживите эпоху Древней Руси — собирайте ресурсы, стройте города и творите историю
+          </p>
+          <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <a href="#about" className="btn-gold" style={{ textDecoration: 'none', display: 'inline-block' }}>Узнать об игре</a>
+            <a href="#rules" className="btn-outline" style={{ textDecoration: 'none', display: 'inline-block' }}>Правила игры</a>
+          </div>
+          <div style={{ marginTop: '4rem', color: 'var(--gold-dark)', animation: 'float 2.5s ease-in-out infinite', fontSize: '1.5rem' }}>↓</div>
+        </div>
+      </section>
+
+      {/* ============================================================ ABOUT */}
+      <section id="about" className="py-20 px-4 md:px-8 relative">
+        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'radial-gradient(circle at 20% 50%, rgba(139,26,26,0.07) 0%, transparent 60%), radial-gradient(circle at 80% 20%, rgba(201,168,76,0.04) 0%, transparent 50%)', pointerEvents: 'none' }} />
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <h2 className="section-title">Об игре</h2>
+          <p className="section-subtitle">Стратегия · История · Легенда</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginBottom: '2.5rem' }}>
+            {[
+              { icon: '🏰', title: 'Мир игры', text: '«Вехи Времени» — настольная игра, в которой вы проживаете эпоху Древней Руси: собираете ресурсы, строите города и сталкиваетесь с реальными историческими событиями.' },
+              { icon: '📖', title: 'Образование в игре', text: 'Уникальность — в сочетании глубокой стратегии и образования: каждая карта отсылает к реальному историческому факту, а QR-код ведёт к исторической справке.' },
+              { icon: '⚔️', title: 'Геймплей', text: 'Игроки проходят 4 эпохи, разыгрывая карты Людей, Сооружений и Действий. В начале каждого раунда — историческое Событие, на которое нужно реагировать.' },
+            ].map((c, i) => (
+              <div key={i} className="parchment-panel rounded-lg p-7">
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', marginBottom: '1rem' }}>
+                  <span style={{ fontSize: '1.75rem' }}>{c.icon}</span>
+                  <h3 style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '1.05rem', margin: 0 }}>{c.title}</h3>
+                </div>
+                <p style={{ color: 'var(--parchment-dark)', lineHeight: 1.8, fontSize: '0.97rem', margin: 0 }}>{c.text}</p>
+              </div>
+            ))}
+          </div>
+          <OrnamentDivider />
+          <div className="parchment-panel rounded-lg p-7 md:p-9" style={{ marginBottom: '2.5rem' }}>
+            <h3 style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '1.15rem', textAlign: 'center', marginBottom: '1.25rem' }}>Живите историей</h3>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
+              <p style={{ color: 'var(--parchment-dark)', lineHeight: 1.8, fontSize: '0.97rem', margin: 0 }}>
+                Каждая карта отражает реальную эпоху: <em>Крестьянин</em> даёт Еду, <em>Дружинник</em> защищает, а События вроде <strong style={{ color: 'var(--parchment)' }}>Крещения Руси</strong> или <strong style={{ color: 'var(--parchment)' }}>Восстания Древлян</strong> меняют ход всей игры.
+              </p>
+              <p style={{ color: 'var(--parchment-dark)', lineHeight: 1.8, fontSize: '0.97rem', margin: 0 }}>
+                В финале каждой эпохи — <strong style={{ color: 'var(--parchment)' }}>аукцион за карты Наследий</strong>. Реальные исторические личности с уникальными способностями: Рюрик, Мономах и другие князья дарят бонусы, связанные с их исторической ролью.
+              </p>
+            </div>
+          </div>
+          {/* Stats */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 0, background: 'linear-gradient(135deg, rgba(42,16,16,0.9), rgba(26,10,10,0.95))', border: '1px solid rgba(201,168,76,0.3)', borderRadius: '12px', overflow: 'hidden' }}>
+            {[
+              { value: '2–7', label: 'Игроков', icon: '👥' },
+              { value: '60–90', label: 'Минут', icon: '⏳' },
+              { value: '4', label: 'Эпохи', icon: '📜' },
+              { value: '142', label: 'Карты', icon: '🃏' },
+              { value: '12+', label: 'Лет', icon: '⚔️' },
+            ].map((s, i, arr) => (
+              <div key={i} style={{ textAlign: 'center', padding: '1.5rem 0.5rem', borderRight: i < arr.length - 1 ? '1px solid rgba(201,168,76,0.12)' : 'none' }}>
+                <div style={{ fontSize: '1.6rem', marginBottom: '0.2rem' }}>{s.icon}</div>
+                <div style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '1.6rem', fontWeight: 700, lineHeight: 1 }}>{s.value}</div>
+                <div style={{ color: 'var(--parchment-dark)', fontSize: '0.78rem', marginTop: '0.2rem', fontStyle: 'italic' }}>{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================ GALLERY */}
+      <section id="gallery" className="py-20 px-4 md:px-8 relative" style={{ background: 'linear-gradient(to bottom, var(--dark-bg), rgba(92,15,15,0.12), var(--dark-bg))' }}>
+        <div style={{ maxWidth: '1150px', margin: '0 auto' }}>
+          <h2 className="section-title">Галерея карт</h2>
+          <p className="section-subtitle">Наведите на карту — она откроется</p>
+
+          {/* Category filter */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'center', marginBottom: '2rem' }}>
+            {CATEGORY_FILTERS.map(f => {
+              const isActive = activeFilter === f.key;
+              const cat = f.key !== 'Все' ? CATEGORY_COLORS[f.key as CardCategory] : null;
+              return (
+                <button
+                  key={f.key}
+                  onClick={() => setActiveFilter(f.key)}
+                  style={{
+                    fontFamily: 'Cinzel, serif',
+                    fontSize: '0.75rem',
+                    letterSpacing: '0.08em',
+                    padding: '0.45rem 1rem',
+                    border: `1px solid ${isActive ? (cat?.border || 'var(--gold)') : 'rgba(201,168,76,0.2)'}`,
+                    borderRadius: '20px',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s',
+                    background: isActive ? (cat ? cat.bg : 'rgba(139,26,26,0.4)') : 'rgba(26,10,10,0.6)',
+                    color: isActive ? (cat?.text || 'var(--gold)') : 'var(--parchment-dark)',
+                  }}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Cards row */}
+          <div style={{ position: 'relative' }}>
+            <button onClick={() => scrollGallery('left')} style={{ position: 'absolute', left: '-1.25rem', top: '50%', transform: 'translateY(-50%)', zIndex: 10, background: 'rgba(26,10,10,0.95)', border: '1px solid var(--gold-dark)', color: 'var(--gold)', width: '42px', height: '42px', borderRadius: '50%', cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>‹</button>
+            <div ref={galleryRef} style={{ display: 'flex', gap: '1.25rem', overflowX: 'auto', paddingBottom: '1.5rem', paddingTop: '1.5rem', paddingLeft: '0.5rem', paddingRight: '0.5rem', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+              {filteredCards.map(card => <GameCard key={card.id} card={card} />)}
+            </div>
+            <button onClick={() => scrollGallery('right')} style={{ position: 'absolute', right: '-1.25rem', top: '50%', transform: 'translateY(-50%)', zIndex: 10, background: 'rgba(26,10,10,0.95)', border: '1px solid var(--gold-dark)', color: 'var(--gold)', width: '42px', height: '42px', borderRadius: '50%', cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>›</button>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginTop: '1rem', flexWrap: 'wrap' }}>
+            {Object.entries(CATEGORY_COLORS).map(([k, v]) => (
+              <div key={k} style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.75rem', color: v.text }}>
+                <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: v.border }} />
+                {k}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================ RULES */}
+      <section id="rules" className="py-20 px-4 md:px-8">
+        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
+          <h2 className="section-title">Правила игры</h2>
+          <p className="section-subtitle">Выберите раздел и изучайте</p>
+          <InteractiveRules />
+        </div>
+      </section>
+
+      {/* ============================================================ TEAM */}
+      <section id="team" className="py-20 px-4 md:px-8" style={{ background: 'linear-gradient(to bottom, var(--dark-bg), rgba(92,15,15,0.1), var(--dark-bg))' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <h2 className="section-title">Команда</h2>
+          <p className="section-subtitle">Люди, создавшие игру</p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.5rem' }}>
+            {TEAM.map((member, i) => <TeamCard key={member.id} member={member} index={i} />)}
+          </div>
+          <p style={{ textAlign: 'center', marginTop: '2rem', color: 'rgba(201,168,76,0.35)', fontSize: '0.82rem', fontStyle: 'italic' }}>
+            * Фотографии команды будут добавлены позже
+          </p>
+        </div>
+      </section>
+
+      {/* ============================================================ CONTACTS */}
+      <section id="contacts" className="py-20 px-4 md:px-8">
+        <div style={{ maxWidth: '680px', margin: '0 auto', textAlign: 'center' }}>
+          <h2 className="section-title">Контакты</h2>
+          <p className="section-subtitle">Свяжитесь с нами</p>
+          <div className="parchment-panel rounded-xl p-8 md:p-12" style={{ borderColor: 'rgba(201,168,76,0.4)' }}>
+            <div style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold)', fontSize: '0.95rem', letterSpacing: '0.2em', marginBottom: '2rem' }}>✦ ВЕХИ ВРЕМЕНИ ✦</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              {[
+                { href: 'mailto:ksushgolovina@yandex.ru', icon: '✉️', label: 'Электронная почта', value: 'ksushgolovina@yandex.ru' },
+                { href: 'tel:+79121660260', icon: '📞', label: 'Телефон', value: '+7 912 166-02-60' },
+                { href: 'https://vk.com/ksuhg', icon: '💬', label: 'ВКонтакте', value: 'vk.com/ksuhg' },
+              ].map((c, i) => (
+                <a key={i} href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '0.9rem 1.25rem', background: 'rgba(139,26,26,0.12)', border: '1px solid rgba(201,168,76,0.18)', borderRadius: '8px', textDecoration: 'none', transition: 'all 0.3s', color: 'inherit' }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(139,26,26,0.28)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(201,168,76,0.45)'; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'rgba(139,26,26,0.12)'; (e.currentTarget as HTMLElement).style.borderColor = 'rgba(201,168,76,0.18)'; }}
+                >
+                  <span style={{ fontSize: '1.4rem', flexShrink: 0 }}>{c.icon}</span>
+                  <div style={{ textAlign: 'left' }}>
+                    <div style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold-dark)', fontSize: '0.65rem', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '2px' }}>{c.label}</div>
+                    <div style={{ color: 'var(--parchment)', fontSize: '0.97rem' }}>{c.value}</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+            <div style={{ marginTop: '1.75rem', paddingTop: '1.5rem', borderTop: '1px solid rgba(201,168,76,0.18)' }}>
+              <p style={{ color: 'var(--parchment-dark)', fontSize: '0.9rem', fontStyle: 'italic', margin: 0, lineHeight: 1.7 }}>
+                Хотите поучаствовать в плейтестинге, задать вопрос об игре или поддержать проект? Мы всегда рады обратной связи!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================ FOOTER */}
+      <footer style={{ borderTop: '1px solid rgba(201,168,76,0.18)', background: 'rgba(12,4,4,0.95)', padding: '2rem 1.5rem', textAlign: 'center' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
+          <img src="/images/logo.png" alt="Лого" style={{ height: '30px', width: '30px', objectFit: 'contain', borderRadius: '50%', border: '1px solid var(--gold-dark)', opacity: 0.65 }} />
+          <span style={{ fontFamily: 'Cinzel, serif', color: 'var(--gold-dark)', fontSize: '0.85rem', letterSpacing: '0.18em' }}>ВЕХИ ВРЕМЕНИ</span>
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '2rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
+          {['#about', '#gallery', '#rules', '#team', '#contacts'].map((href, i) => (
+            <a key={href} href={href} style={{ color: 'rgba(201,168,76,0.35)', textDecoration: 'none', fontFamily: 'Cinzel, serif', fontSize: '0.72rem', letterSpacing: '0.1em', transition: 'color 0.2s' }}
+              onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = 'var(--gold)'}
+              onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = 'rgba(201,168,76,0.35)'}
+            >
+              {['Об игре', 'Карты', 'Правила', 'Команда', 'Контакты'][i]}
+            </a>
+          ))}
+        </div>
+        <p style={{ color: 'rgba(201,168,76,0.22)', fontSize: '0.72rem', margin: 0 }}>© 2025 Вехи Времени. Все права защищены.</p>
+      </footer>
+    </div>
+  );
+}

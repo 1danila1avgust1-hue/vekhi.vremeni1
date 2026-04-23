@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+:root {
+  --crimson: #8B1A1A;
+  --crimson-light: #A52A2A;
+  --crimson-dark: #5C0F0F;
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-dark: #8B6914;
+  --parchment: #F5E6C8;
+  --parchment-dark: #D9C5A0;
+  --dark-bg: #1A0A0A;
+  --dark-mid: #2A1010;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'EB Garamond', Georgia, serif;
+  background-color: var(--dark-bg);
+  color: var(--parchment);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--dark-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--crimson);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-dark);
+}
+
+/* ========== TYPOGRAPHY ========== */
+h1, h2, h3, h4 {
+  font-family: 'Cinzel', serif;
+}
+
+/* ========== ORNAMENT DIVIDER ========== */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+/* ========== SECTION TITLES ========== */
+.section-title {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 30px rgba(201, 168, 76, 0.4);
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  color: var(--parchment-dark);
+  text-align: center;
+  font-size: 1.1rem;
+  font-style: italic;
+  margin-bottom: 3rem;
+}
+
+/* ========== NAV ========== */
+.nav-link {
+  font-family: 'Cinzel', serif;
+  color: var(--parchment-dark);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--gold);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ========== CARD FLIP ========== */
+.card-scene {
+  perspective: 800px;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.card-scene:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card-front {
+  transform: rotateY(180deg);
+}
+
+/* ========== GLOW EFFECTS ========== */
+.gold-glow {
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.2), 0 0 60px rgba(201, 168, 76, 0.08);
+}
+
+.crimson-glow {
+  box-shadow: 0 0 20px rgba(139, 26, 26, 0.4), 0 0 60px rgba(139, 26, 26, 0.15);
+}
+
+/* ========== BUTTONS ========== */
+.btn-gold {
+  font-family: 'Cinzel', serif;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+  color: var(--dark-bg);
+  border: none;
+  padding: 0.75rem 2rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: all 0.3s;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  font-weight: 700;
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
+  box-shadow: 0 0 25px rgba(201, 168, 76, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  font-family: 'Cinzel', serif;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 0.75rem 2rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-outline:hover {
+  background: rgba(201, 168, 76, 0.1);
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.3);
+}
+
+/* ========== PARCHMENT PANELS ========== */
+.parchment-panel {
+  background: linear-gradient(135deg, rgba(42, 16, 16, 0.9), rgba(26, 10, 10, 0.95));
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  position: relative;
+}
+
+.parchment-panel::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(201, 168, 76, 0.1);
+  pointer-events: none;
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 10px rgba(201, 168, 76, 0.2); }
+  50% { box-shadow: 0 0 30px rgba(201, 168, 76, 0.5); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+
+/* ========== PARTICLES / DECORATIVE ========== */
+.slavic-border {
+  border: 2px solid var(--gold-dark);
+  position: relative;
+}
+
+.slavic-border::before {
+  content: '✦';
+  position: absolute;
+  top: -0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--dark-bg);
+  padding: 0 0.5rem;
+  color: var(--gold);
+  font-size: 0.75rem;
+}
+
+/* ========== RULES TABLE ========== */
+.rules-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.rules-table th {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  background: rgba(139, 26, 26, 0.3);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.rules-table td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+  color: var(--parchment-dark);
+  vertical-align: top;
+}
+
+.rules-table tr:hover td {
+  background: rgba(201, 168, 76, 0.05);
+}
+
+/* ========== TEAM CARD ========== */
+.team-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.team-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(139, 26, 26, 0.4), 0 0 40px rgba(201, 168, 76, 0.15);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.8rem;
+  }
+}
